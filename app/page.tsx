@@ -1,2 +1,6 @@
 import { Experience } from '@/components/experience';
-export default function Page(){ return <Experience/>; }
+import { MetaPixel } from '@/components/meta-pixel';
+
+export default function Page() {
+  return <><Experience /><MetaPixel /></>;
+}

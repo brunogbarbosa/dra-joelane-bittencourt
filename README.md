@@ -13,7 +13,7 @@ npm run dev
 
 ## Publicar na Vercel
 
-Importe este repositório no painel da Vercel. Use o preset **Next.js**, diretório raiz `./`, instalação `npm ci` e build `npm run build`. Não há variáveis obrigatórias, banco ou servidor externo. A Vercel gerencia a saída do Next.js; deixe o diretório de saída no padrão.
+Importe este repositório no painel da Vercel. Use o preset **Next.js**, diretório raiz `./`, instalação `npm ci` e build `npm run build`. Para a API de Conversões da Meta, configure `META_CONVERSIONS_API_TOKEN` no ambiente de produção. A Vercel gerencia a saída do Next.js; deixe o diretório de saída no padrão.
 
 Os metadados utilizam `VERCEL_PROJECT_PRODUCTION_URL`. Ao configurar domínio próprio, preencha `seo.url` em `data/site.ts` com o endereço definitivo. Não foi criado um site privado adicional.
 
@@ -46,6 +46,16 @@ O projeto existente foi reorganizado em dez etapas: hero com resultado real, ide
 
 `components/conversion-chapters.tsx` contém as novas seções. `app/conversion.css` estende os estilos existentes. Hero, apresentação profissional, convite editorial, selo, fontes, cores e animações foram reaproveitados. Os princípios da antiga seção de essência e as etapas da experiência foram incorporados ao método; o arquivo `essence-chapter.tsx` permanece preservado como referência, sem duplicar a seção na página. Nenhum asset foi excluído nesta evolução.
 
-Todos os CTAs de agendamento usam o mesmo WhatsApp e possuem `data-cta`; nenhuma ferramenta de analytics foi instalada. OG e favicon permanecem preservados.
+Todos os CTAs de agendamento usam o mesmo WhatsApp e possuem `data-cta`. OG e favicon permanecem preservados.
+
+## Meta Pixel e API de Conversões
+
+O Pixel `1308660791288601` está instalado na página inicial com carregamento após hidratação e imagem de fallback para navegadores sem JavaScript. A visita envia `PageView` pelo Pixel e pela rota privada `POST /api/meta/events/`, com o mesmo `eventID`/`event_id` para deduplicação. A integração usa Graph API v26.0 e desativa a configuração automática do Pixel. Não foram adicionados eventos de clique ou agendamento.
+
+Copie `.env.example` para `.env.local` e preencha `META_CONVERSIONS_API_TOKEN` com o token privado. O arquivo `.env.local` é ignorado pelo Git. Na Vercel, cadastre essa mesma variável em **Settings → Environment Variables**, ambiente **Production**, e faça um novo deploy. Nunca use o prefixo `NEXT_PUBLIC_` para o token. Sem essa variável, o Pixel continua funcionando e a API retorna 503.
+
+A API envia apenas a visita à URL pública da página, o identificador de deduplicação, horário, agente do navegador, IP quando disponível e identificadores de atribuição `_fbp`/`_fbc` ou `fbclid`. Parâmetros de URL, fragmentos, conteúdo de formulários e detalhes de procedimentos não são incluídos no evento do servidor.
+
+Para conferir o recebimento no Gerenciador de Eventos da Meta, configure temporariamente `META_TEST_EVENT_CODE` com o código da aba **Testar eventos**, visite a página e confira o `PageView` de servidor. Remova o código ao terminar. Deploys de teste também devem usar esse código para não misturar visitas de teste com os eventos de produção.
 
 As informações pendentes estão em `data/conversion.ts`, são exibidas explicitamente entre colchetes e estão documentadas em [CONTEUDO-PENDENTE.md](CONTEUDO-PENDENTE.md).
