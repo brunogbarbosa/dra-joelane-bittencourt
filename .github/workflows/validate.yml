@@ -1,0 +1,38 @@
+name: Validate technical SEO and Meta integration
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Check SEO rules and Meta behavior with mocked delivery
+        run: node scripts/verify-tracking-seo.cjs
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Verify production HTTP responses without sending Meta events
+        env:
+          META_CONVERSIONS_API_TOKEN: ''
+          META_TEST_EVENT_CODE: ''
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 43121 > /tmp/site-http-check.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          node scripts/verify-tracking-seo.cjs --http
