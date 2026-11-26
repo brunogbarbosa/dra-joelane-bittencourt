@@ -20,7 +20,7 @@ Os metadados utilizam `VERCEL_PROJECT_PRODUCTION_URL`. Ao configurar domínio pr
 ## Conteúdo e identidade
 
 - `data/site.ts`: nome, CRO-BA 20242, Salvador/BA, especialidade, Instagram, WhatsApp e registros.
-- WhatsApp informado pelo solicitante: +55 (71) 99671-4060. Todos os CTAs de agendamento usam `appointmentUrl`.
+- WhatsApp informado pelo solicitante: +55 (71) 99625-2513. Todos os CTAs de agendamento usam `appointmentUrl`.
 - `app/joelane.css`: adaptação dos enquadramentos e responsividade à nova identidade.
 - `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`: monograma JB em formatos para navegador e celular.
 - `app/opengraph-image.jpg` e `app/twitter-image.jpg`: arte de compartilhamento fornecida, otimizada em JPEG sem recortar ou alterar sua composição.

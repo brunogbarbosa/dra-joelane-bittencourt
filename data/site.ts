@@ -6,7 +6,7 @@ export const site = {
   cro: 'CRO-BA 20242',
   bio: 'Meu trabalho parte de uma ideia simples: nenhum rosto deveria receber o mesmo tratamento apenas porque existe uma tendência ou um procedimento disponível.\n\nPor isso, antes de indicar qualquer tratamento, procuro entender o rosto como um todo, suas características, proporções e aquilo que realmente faz sentido para cada pessoa.',
   education: [] as string[], specialties: ['Harmonização Orofacial'],
-  phone: '+55 (71) 99671-4060', whatsapp: '5571996714060', whatsappUrl: '', address: 'Salvador · Bahia', professionalPhilosophy: '',
+  phone: '+55 (71) 99625-2513', whatsapp: '5571996252513', whatsappUrl: '', address: 'Salvador · Bahia', professionalPhilosophy: '',
   instagram: 'https://www.instagram.com/drajoelanebittencourt/', instagramHandle: '@drajoelanebittencourt',
   philosophy: ['NATURALIDADE', 'ANTES DE', 'EXCESSOS.'],
   colors: { paper: '#faf7f1', ink: '#352c24', taupe: '#765c39', champagne: '#deceb6', dark: '#30271f' },
